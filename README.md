@@ -6,7 +6,7 @@ A modern, responsive single-page React application for managing and monitoring v
 
 ## 🌐 Live Demo
 
-**Live Application:** [https://your-app-name.vercel.app](https://your-app-name.vercel.app)
+**Live Application:** [https://vehicle-fleet-management.vercel.app/](https://vehicle-fleet-management.vercel.app/)
 
 ## ✨ Features
 
@@ -51,7 +51,7 @@ A modern, responsive single-page React application for managing and monitoring v
 1. **Clone the repository**
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/PrashantPalve01/vehicle-fleet-management
 cd vehicle-fleet-management
 ```
 
