@@ -2,7 +2,11 @@
 
 A modern, responsive single-page React application for managing and monitoring vehicle fleets. Built with React, Tailwind CSS, and featuring real-time data visualization, advanced filtering, and CSV export capabilities.
 
-![Fleet Management Dashboard](https://img.shields.io/badge/React-18.3-blue) ![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-3.4-06B6D4) ![Vite](https://img.shields.io/badge/Vite-5.4-646CFF)
+![Fleet Management Dashboard](https://img.shields.io/badge/React-18.3-blue) ![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-3.4-06B6D4) ![Vite](https://img.shields.io/badge/Vite-5.4-646CFF) ![Tests](https://img.shields.io/badge/Tests-Passing-success)
+
+## 🌐 Live Demo
+
+**Live Application:** [https://your-app-name.vercel.app](https://your-app-name.vercel.app)
 
 ## ✨ Features
 
@@ -33,6 +37,7 @@ A modern, responsive single-page React application for managing and monitoring v
 - 🎯 **Smart State Management** - Efficient state handling without Redux
 - 🔧 **Debounced Search** - Optimized search performance
 - 📊 **Rich Telemetry Display** - Battery, speed, fuel, and temperature metrics
+- 🧪 **Unit Tests** - Comprehensive test coverage with Vitest
 
 ## 🚀 Quick Start
 
@@ -87,14 +92,21 @@ vehicle-fleet-management/
 │   │   └── useVehicles.js         # Main data & state hook
 │   │
 │   ├── services/            # API layer
-│   │   └── mockApi.js             # Mock backend API
+│   │   ├── mockApi.js             # Mock backend API
+│   │   └── __tests__/             # API tests
+│   │       └── mockApi.test.js
 │   │
 │   ├── data/                # Static data
 │   │   └── vehiclesData.js        # Sample vehicle data
 │   │
 │   ├── utils/               # Helper functions
 │   │   ├── exportCSV.js           # CSV export logic
-│   │   └── dateFormatter.js       # Date formatting utilities
+│   │   ├── dateFormatter.js       # Date formatting utilities
+│   │   └── __tests__/             # Utility tests
+│   │       └── exportCSV.test.js
+│   │
+│   ├── test/                # Test configuration
+│   │   └── setup.js               # Test setup file
 │   │
 │   ├── App.jsx              # Main app component
 │   ├── main.jsx             # Entry point
@@ -160,6 +172,12 @@ vehicle-fleet-management/
 - **Vite 5.4** - Build tool & dev server
 - **Tailwind CSS 3.4** - Utility-first CSS framework
 
+### Testing
+
+- **Vitest** - Fast unit test framework
+- **React Testing Library** - Component testing utilities
+- **jsdom** - DOM implementation for testing
+
 ### Key Concepts Demonstrated
 
 - ✅ React Hooks (useState, useEffect, useCallback)
@@ -171,6 +189,7 @@ vehicle-fleet-management/
 - ✅ Responsive Design
 - ✅ Animation & Transitions
 - ✅ State Management
+- ✅ Unit Testing
 - ✅ Event Handling
 
 ## 📦 Available Scripts
@@ -185,66 +204,69 @@ npm run build
 # Preview production build
 npm run preview
 
+# Run tests
+npm test
+
+# Run tests in watch mode
+npm test -- --watch
+
+# Run tests with UI
+npm run test:ui
+
+# Generate test coverage report
+npm run test:coverage
+
 # Run linting
 npm run lint
 ```
 
-## 🌐 Deployment
+## 🧪 Testing
 
-### Deploy to Vercel (Recommended)
+The application includes comprehensive unit tests for critical functionality:
 
-1. **Install Vercel CLI**
+### Test Coverage
+
+**API Layer Tests** (`src/services/__tests__/mockApi.test.js`)
+
+- ✅ Paginated vehicle fetching
+- ✅ Status filtering (online/offline)
+- ✅ Search functionality
+- ✅ Sorting by name and date
+- ✅ Vehicle details retrieval
+- ✅ Vehicle updates (name and status)
+- ✅ Error handling for invalid IDs
+- ✅ Export functionality
+
+**Utility Tests** (`src/utils/__tests__/exportCSV.test.js`)
+
+- ✅ CSV filename generation
+- ✅ Date formatting in filenames
+- ✅ Default parameter handling
+
+### Running Tests
 
 ```bash
-npm install -g vercel
+# Run all tests once
+npm test
+
+# Run tests in watch mode (auto-rerun on changes)
+npm test -- --watch
+
+# Run tests with coverage report
+npm run test:coverage
+
+# Run tests with UI (browser interface)
+npm run test:ui
 ```
 
-2. **Login to Vercel**
+### Test Output Example
 
-```bash
-vercel login
 ```
+✓ src/services/__tests__/mockApi.test.js (15 tests)
+✓ src/utils/__tests__/exportCSV.test.js (3 tests)
 
-3. **Deploy**
-
-```bash
-vercel
-```
-
-4. **Deploy to Production**
-
-```bash
-vercel --prod
-```
-
-### Alternative: Deploy via Vercel Dashboard
-
-1. Push your code to GitHub
-2. Go to [vercel.com](https://vercel.com)
-3. Click "Import Project"
-4. Select your GitHub repository
-5. Vercel auto-detects Vite configuration
-6. Click "Deploy"
-7. Your app will be live in ~2 minutes!
-
-### Deploy to Netlify
-
-1. **Install Netlify CLI**
-
-```bash
-npm install -g netlify-cli
-```
-
-2. **Build the project**
-
-```bash
-npm run build
-```
-
-3. **Deploy**
-
-```bash
-netlify deploy --prod --dir=dist
+Test Files  2 passed (2)
+Tests  18 passed (18)
 ```
 
 ## 📊 API Documentation
@@ -304,56 +326,36 @@ Fetch all vehicles without pagination (for CSV export).
 - Simulates realistic network delays
 - No backend setup required for demo
 
-## 🧪 Testing
+### Why Side Panel Instead of Routing?
 
-While formal tests aren't included in this version, the application is built with testability in mind:
+- Maintains single-page application experience
+- Users can quickly view details without losing context
+- Modern UX pattern (used by Gmail, Slack, Linear)
+- Faster interaction without page navigation
+- Preserves scroll position and filter state
 
-- **Separation of Concerns**: Logic in hooks, UI in components
-- **Pure Functions**: Utility functions are easily testable
-- **Mock API**: Can be easily swapped with test doubles
+## 🚀 Performance Optimizations
 
-### Future Testing Strategy
+The application implements several performance optimization techniques:
 
-```javascript
-// Example test cases that could be added:
-- ✅ Vehicle search functionality
-- ✅ Status filter updates
-- ✅ Pagination navigation
-- ✅ CSV export generation
-- ✅ Form validation
-- ✅ Mock API responses
-```
+1. **Debounced Search** - Waits 300ms after user stops typing before triggering search
+2. **useCallback Hook** - Memoizes functions to prevent unnecessary recreations
+3. **Pagination** - Limits DOM to 10 items per page for fast rendering
+4. **Conditional Rendering** - Components only mount when needed
+5. **CSS Animations** - GPU-accelerated animations on separate thread
+6. **Lazy Loading** - Vehicle details load only when panel opens
+7. **Efficient State Updates** - Functional updates prevent unnecessary re-renders
+8. **Staggered Animations** - Smooth visual effects without blocking render
 
 ## 🔮 Future Enhancements
 
-- [ ] Add TypeScript for type safety
-- [ ] Implement unit tests with Vitest
+- [ ] Add TypeScript for enhanced type safety
+- [ ] Expand test coverage to components
 - [ ] Add real-time updates with WebSocket
-- [ ] Implement vehicle map view
+- [ ] Implement vehicle map view with GPS tracking
 - [ ] Add dark mode toggle
 - [ ] Include vehicle analytics dashboard
-- [ ] Add bulk operations
-- [ ] Implement user authentication
-- [ ] Add vehicle service history
-- [ ] Create mobile app version
-
-## 📝 License
-
-This project is built as an assessment submission.
-
-## 👤 Author
-
-**Your Name**
-
-- GitHub: [@yourusername](https://github.com/yourusername)
-- LinkedIn: [Your Name](https://linkedin.com/in/yourprofile)
-
-## 🙏 Acknowledgments
-
-- Vehicle data inspired by real fleet management systems
-- UI design influenced by modern dashboard applications
-- Built as part of technical assessment for [Company Name]
-
----
-
-**Built with ❤️ using React and Tailwind CSS**
+- [ ] Add bulk operations (multi-select, batch updates)
+- [ ] Implement user authentication and role-based access
+- [ ] Add vehicle service history and maintenance tracking
+- [ ] Create mobile app version with React Native
